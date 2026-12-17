@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basketball | From-Scratch Page</title>
+  <link rel="stylesheet" href="scratch.css" />
+</head>
+<body>
+
+  <!-- Div 1: Header & Navigation -->
+  <div class="header-box" id="top">
+    <h1>The Art &amp; Science of Basketball</h1>
+    <p class="subtitle">From pickup runs to championship analytics</p>
+    <div class="nav-links">
+      <a href="index.html">Professional Portfolio &amp; Résumé</a>
+      <a href="app.html">Play 3-Point Shootout Web App</a>
+      <a href="#tableau-section">Jump to Interactive NBA Data</a>
+    </div>
+  </div>
+
+  <!-- Div 2: Main Content with Image & Nested List -->
+  <div class="content-box">
+    <h2>Why Basketball Never Gets Old</h2>
+    <p>
+      Basketball is a game of rhythm, spacing, and split-second decisions. Whether you are running full-court
+      intramurals or studying NBA playoff film, the same core fundamentals decide every possession.
+    </p>
+
+    <img
+      src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1000&q=80"
+      alt="Basketball on an indoor hardwood court"
+      class="feature-image"
+    />
+
+    <h3>Three Pillars of Winning Basketball</h3>
+    <ol class="pillar-list">
+      <li>
+        <strong>Shot Creation &amp; Spacing</strong>
+        <ul>
+          <li>Consistent footwork off the catch and off the dribble</li>
+          <li>High-arc release with a repeatable follow-through</li>
+          <li>Floor spacing that punishes help defense from the corners</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Defensive Discipline</strong>
+        <ul>
+          <li>Active hands in passing lanes without gambling out of position</li>
+          <li>Early help-side rotations and strong box-outs on every shot</li>
+          <li>Clear communication on ball screens and switches</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Basketball IQ &amp; Conditioning</strong>
+        <ul>
+          <li>Reading the weak-side defender before making the skip pass</li>
+          <li>Controlling pace in transition versus half-court sets</li>
+          <li>Maintaining defensive intensity in the final two minutes</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <!-- Div 3: Embedded YouTube Video -->
+  <div class="media-box">
+    <h2>Classic Hardwood Highlights</h2>
+    <p>Watch some of the greatest footwork, mid-range shot-making, and clutch moments in NBA history:</p>
+    <div class="video-wrapper">
+      <iframe
+        src="https://www.youtube.com/embed/_LzjctAxc7o"
+        title="Michael Jordan Highlight Reel"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <!-- Div 4: Live Interactive Tableau Public Visualization (On-Page Anchor Target) -->
+  <div class="tableau-box" id="tableau-section">
+    <h2>Interactive NBA Championship Statistics</h2>
+    <p>Hover, filter, and explore historical NBA player and championship statistics live via Tableau Public:</p>
+
+    <div class="tableauPlaceholder" id="vizNBA" style="position: relative; margin: 0 auto;">
+      <noscript>
+        <a href="https://public.tableau.com/app/profile/vizde7382/viz/VisualizingNBAStatistics/NBAChampStatsDashboard">
+          <img alt="NBA Championship Stats Dashboard" src="https://public.tableau.com/static/images/Vi/VisualizingNBAStatistics/NBAChampStatsDashboard/1_rss.png" style="border: none;" />
+        </a>
+      </noscript>
+      <object class="tableauViz" style="display:none;">
+        <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
+        <param name="embed_code_version" value="3" />
+        <param name="site_root" value="" />
+        <param name="name" value="VisualizingNBAStatistics/NBAChampStatsDashboard" />
+        <param name="tabs" value="no" />
+        <param name="toolbar" value="yes" />
+        <param name="animate_transition" value="yes" />
+        <param name="display_static_image" value="yes" />
+        <param name="display_spinner" value="yes" />
+        <param name="display_overlay" value="yes" />
+        <param name="display_count" value="yes" />
+      </object>
+    </div>
+    <script type="text/javascript">
+      var divElement = document.getElementById('vizNBA');
+      var vizElement = divElement.getElementsByTagName('object')[0];
+      vizElement.style.width = '100%';
+      vizElement.style.height = '750px';
+      var scriptElement = document.createElement('script');
+      scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+      vizElement.parentNode.insertBefore(scriptElement, vizElement);
+    </script>
+  </div>
+
+  <!-- Div 5: Footer -->
+  <div class="footer-box">
+    <p>Built from scratch with custom HTML &amp; CSS &bull; <a href="#top">Back to Top</a></p>
+  </div>
+
+</body>
+</html>
