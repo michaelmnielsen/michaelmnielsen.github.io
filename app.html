@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buzzer Beater | 3-Point Shootout</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #1f3b5c 0%, #0d1b2a 100%);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+    }
+    .top-bar {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .back-link {
+      color: #fbbf24;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .game-card {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+    h1 { margin: 0 0 6px; font-size: 2rem; color: #fbbf24; }
+    .tagline { margin: 0 0 22px; color: #cbd5e1; }
+    .scoreboard {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .stat {
+      background: rgba(15, 23, 42, 0.75);
+      padding: 12px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .stat-label { font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; }
+    .stat-val { font-size: 1.6rem; font-weight: 800; margin-top: 4px; }
+    .zone-selector {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .zone-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 2px solid #334155;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .zone-btn.active {
+      background: #f59e0b;
+      color: #0f172a;
+      border-color: #fbbf24;
+    }
+    .meter-container {
+      position: relative;
+      height: 44px;
+      background: #0f172a;
+      border-radius: 22px;
+      border: 2px solid #475569;
+      overflow: hidden;
+      margin: 18px 0;
+    }
+    .sweet-spot {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(34, 197, 94, 0.38);
+      border-left: 2px solid #22c55e;
+      border-right: 2px solid #22c55e;
+    }
+    .perfect-spot {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(250, 204, 21, 0.65);
+    }
+    .marker {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      width: 10px;
+      background: #ffffff;
+      border-radius: 5px;
+      box-shadow: 0 0 12px #ffffff;
+      transform: translateX(-50%);
+    }
+    .feedback {
+      min-height: 32px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 14px 0;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .btn-primary {
+      background: #ea580c;
+      color: #ffffff;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #c2410c; }
+    .btn-primary:disabled { background: #475569; cursor: not-allowed; }
+    .fire-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #dc2626;
+      color: #fff;
+      visibility: hidden;
+    }
+    .fire-badge.show { visibility: visible; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="scratch.html" class="back-link">&larr; Back to Basketball Page</a>
+    <span>Press <strong>Spacebar</strong> or click <strong>Shoot</strong></span>
+  </div>
+
+  <div class="game-card">
+    <h1>Buzzer Beater</h1>
+    <p class="tagline">30-Second 3-Point Shootout &mdash; Hit 3 in a row to go ON FIRE (2x points!)</p>
+
+    <div class="scoreboard">
+      <div class="stat"><div class="stat-label">Score</div><div class="stat-val" id="score">0</div></div>
+      <div class="stat"><div class="stat-label">Time</div><div class="stat-val" id="time">30</div></div>
+      <div class="stat"><div class="stat-label">Streak</div><div class="stat-val" id="streak">0</div></div>
+      <div class="stat"><div class="stat-label">Best</div><div class="stat-val" id="best">0</div></div>
+    </div>
+
+    <div class="zone-selector">
+      <button class="zone-btn active" data-zone="mid">Mid-Range (2 pts)</button>
+      <button class="zone-btn" data-zone="three">3-Pointer (3 pts)</button>
+      <button class="zone-btn" data-zone="logo">Logo Deep (5 pts)</button>
+    </div>
+
+    <div class="meter-container">
+      <div class="sweet-spot" id="sweetSpot"></div>
+      <div class="perfect-spot" id="perfectSpot"></div>
+      <div class="marker" id="marker" style="left: 50%;"></div>
+    </div>
+
+    <div class="fire-badge" id="fireBadge">ON FIRE &mdash; 2X POINTS!</div>
+    <div class="feedback" id="feedback">Pick a shot zone and click Start!</div>
+
+    <div class="controls">
+      <button class="btn-primary" id="startBtn">Start 30s Shootout</button>
+      <button class="btn-primary" id="shootBtn" disabled>SHOOT!</button>
+    </div>
+  </div>
+
+  <script>
+    const zones = {
+      mid:   { pts: 2, speed: 1.15, sweetWidth: 26, perfectWidth: 8 },
+      three: { pts: 3, speed: 1.65, sweetWidth: 18, perfectWidth: 6 },
+      logo:  { pts: 5, speed: 2.25, sweetWidth: 11, perfectWidth: 4 }
+    };
+
+    let currentZone = 'mid';
+    let playing = false;
+    let score = 0, streak = 0, timeLeft = 30;
+    let best = Number(localStorage.getItem('bb_best') || 0);
+    let pos = 50, dir = 1, animId = null, timerId = null;
+
+    const scoreEl = document.getElementById('score');
+    const timeEl = document.getElementById('time');
+    const streakEl = document.getElementById('streak');
+    const bestEl = document.getElementById('best');
+    const marker = document.getElementById('marker');
+    const sweetSpot = document.getElementById('sweetSpot');
+    const perfectSpot = document.getElementById('perfectSpot');
+    const feedback = document.getElementById('feedback');
+    const fireBadge = document.getElementById('fireBadge');
+    const startBtn = document.getElementById('startBtn');
+    const shootBtn = document.getElementById('shootBtn');
+
+    bestEl.textContent = best;
+
+    function updateZoneUI() {
+      const z = zones[currentZone];
+      sweetSpot.style.width = z.sweetWidth + '%';
+      sweetSpot.style.left = (50 - z.sweetWidth / 2) + '%';
+      perfectSpot.style.width = z.perfectWidth + '%';
+      perfectSpot.style.left = (50 - z.perfectWidth / 2) + '%';
+    }
+
+    document.querySelectorAll('.zone-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.zone-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentZone = btn.dataset.zone;
+        updateZoneUI();
+      });
+    });
+
+    function animate() {
+      if (!playing) return;
+      pos += dir * zones[currentZone].speed;
+      if (pos >= 98) { pos = 98; dir = -1; }
+      if (pos <= 2)  { pos = 2;  dir = 1; }
+      marker.style.left = pos + '%';
+      animId = requestAnimationFrame(animate);
+    }
+
+    function startGame() {
+      score = 0; streak = 0; timeLeft = 30; playing = true;
+      pos = 10; dir = 1;
+      scoreEl.textContent = 0;
+      streakEl.textContent = 0;
+      timeEl.textContent = 30;
+      fireBadge.classList.remove('show');
+      feedback.textContent = 'Shoot when the bar hits green or gold!';
+      feedback.style.color = '#f8fafc';
+      startBtn.disabled = true;
+      shootBtn.disabled = false;
+
+      cancelAnimationFrame(animId);
+      clearInterval(timerId);
+      animate();
+
+      timerId = setInterval(() => {
+        timeLeft--;
+        timeEl.textContent = timeLeft;
+        if (timeLeft <= 0) endGame();
+      }, 1000);
+    }
+
+    function takeShot() {
+      if (!playing) return;
+      const z = zones[currentZone];
+      const dist = Math.abs(pos - 50);
+      const mult = streak >= 3 ? 2 : 1;
+
+      if (dist <= z.perfectWidth / 2) {
+        streak++;
+        const earned = (z.pts + 1) * mult;
+        score += earned;
+        feedback.textContent = `SWISH! +${earned} pts`;
+        feedback.style.color = '#facc15';
+      } else if (dist <= z.sweetWidth / 2) {
+        streak++;
+        const earned = z.pts * mult;
+        score += earned;
+        feedback.textContent = `Bucket! +${earned} pts`;
+        feedback.style.color = '#4ade80';
+      } else {
+        streak = 0;
+        feedback.textContent = 'Brick! Off the rim.';
+        feedback.style.color = '#f87171';
+      }
+
+      scoreEl.textContent = score;
+      streakEl.textContent = streak;
+      fireBadge.classList.toggle('show', streak >= 3);
+    }
+
+    function endGame() {
+      playing = false;
+      cancelAnimationFrame(animId);
+      clearInterval(timerId);
+      shootBtn.disabled = true;
+      startBtn.disabled = false;
+      startBtn.textContent = 'Play Again';
+      if (score > best) {
+        best = score;
+        localStorage.setItem('bb_best', best);
+        bestEl.textContent = best;
+        feedback.textContent = `BUZZER! New High Score: ${score} pts!`;
+      } else {
+        feedback.textContent = `BUZZER! Final Score: ${score} pts.`;
+      }
+      feedback.style.color = '#fbbf24';
+    }
+
+    startBtn.addEventListener('click', startGame);
+    shootBtn.addEventListener('click', takeShot);
+    window.addEventListener('keydown', e => {
+      if (e.code === 'Space' && playing) {
+        e.preventDefault();
+        takeShot();
+      }
+    });
+
+    updateZoneUI();
+  </script>
+</body>
+</html>
